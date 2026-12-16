@@ -1,0 +1,7 @@
+local Hashes = require "Lesson1.LuaModules.Hashes"
+
+function on_message(self, message_id, message, sender)
+	if message_id == Hashes.msg_trigger_response then
+		msg.post(PLAYER_URL, Hashes.msg_finish)
+	end
+end

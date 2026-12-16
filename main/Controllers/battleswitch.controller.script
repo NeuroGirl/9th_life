@@ -1,0 +1,27 @@
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	self.current_proxy = "#mainproxy"
+	msg.post(self.current_proxy, "load")
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("load_battle") then
+		if self.current_proxy == "#battleproxy" then
+			return
+		end
+		if self.current_proxy then
+			msg.post(self.current_proxy, "disable")
+			msg.post(self.current_proxy, "release_input_focus")
+		end
+
+		-- 2. Start loading the new collection
+		self.current_proxy = "#battleproxy"
+		msg.post(self.current_proxy, "load")
+
+	elseif message_id == hash("proxy_loaded") then
+		-- 3. Initialize and enable once loading finishes
+		msg.post(sender, "init")
+		msg.post(sender, "enable")
+		msg.post(sender, "acquire_input_focus")
+	end
+end

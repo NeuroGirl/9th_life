@@ -1,0 +1,4 @@
+images {
+  image: "/demo/art/player/girl_front.png"
+}
+extrude_borders: 2

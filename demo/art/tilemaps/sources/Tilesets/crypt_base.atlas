@@ -1,0 +1,7 @@
+images {
+  image: "/demo/art/tilemaps/sources/Tilesets/crypt_ground_01.png"
+}
+images {
+  image: "/demo/art/tilemaps/sources/Props/crypt_props_16x16.png"
+}
+extrude_borders: 2

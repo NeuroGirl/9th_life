@@ -1,0 +1,65 @@
+go.property("playernum", 1)
+
+local player_state = require("Modules.PlayerState")
+local enemies = require("Modules.Enemies")
+
+function init(self)
+	msg.post('.', "acquire_input_focus")
+	self.movementInput = vmath.vector3(0, 0, 0)
+	self.movementDirection = vmath.vector3(0, 0, 0)
+	self.size = go.get('#sprite', 'size')
+	self.triggered = false
+end
+
+function update(self, dt)
+	if vmath.length(self.movementInput) > 0 then
+		self.movementDirection = vmath.normalize(self.movementInput)
+		local pos = go.get_position()
+		local movementDelta = self.movementDirection * player_state.speed * dt
+		go.set_position(pos + movementDelta)
+		self.movementInput = vmath.vector3(0, 0, 0)
+	end
+end
+
+function on_input(self, action_id, action)
+	if self.playernum == 1 then
+		if action_id == hash('up') then 
+			self.movementInput.y = 1
+		elseif action_id == hash('down') then
+			self.movementInput.y = -1
+		elseif action_id == hash('right') then
+			self.movementInput.x = 1
+		elseif action_id == hash('left') then
+			self.movementInput.x = -1
+		end
+	else
+		if action_id == hash('up2') then 
+			self.movementInput.y = 1
+		elseif action_id == hash('down2') then
+			self.movementInput.y = -1
+		elseif action_id == hash('right2') then
+			self.movementInput.x = 1
+		elseif action_id == hash('left2') then
+			self.movementInput.x = -1
+		end
+	end
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash "contact_point_response" then
+		if message.other_group == hash('enemy') and not self.triggered then
+			self.triggered = true
+			local enemy_script_url = msg.url(nil, message.other_id, "EnemyMain")
+			local enemy_type = go.get(enemy_script_url, "enemy_type")
+
+			enemies.current_enemy_type = enemy_type
+			msg.post("main:/controller#battleswitch.controller", "load_battle")
+		elseif not message.enter then
+			self.triggered = false
+		end
+	end
+end
+
+function final(self)
+	msg.post('.', "release_input_focus")
+end

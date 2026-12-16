@@ -1,0 +1,24 @@
+name: "test_lvl"
+instances {
+  id: "Rat"
+  prototype: "/Characters/Rat/Rat.go"
+  position {
+    x: -156.0
+  }
+}
+collection_instances {
+  id: "PlayerCollection"
+  collection: "/demo/Core/Player/PlayerCollection.collection"
+}
+scale_along_z: 0
+embedded_instances {
+  id: "tilemap"
+  data: "components {\n"
+  "  id: \"demo_level\"\n"
+  "  component: \"/demo/art/tilemaps/demo_level.tilemap\"\n"
+  "}\n"
+  ""
+  position {
+    z: -1.0
+  }
+}

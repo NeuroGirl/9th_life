@@ -1,0 +1,30 @@
+local Hashes = require "Lesson1.LuaModules.Hashes"
+go.property("DestPortal", msg.url())
+-- go.property("DisableTime", 1)
+go.property("TeleportDelay", 0)
+
+local c_collision = "#collisionobject"
+
+function init(self)
+    self.DisableTime = 1
+end
+
+local function teleport(self)
+    msg.post(self.DestPortal, Hashes.msg_disable_portal)
+    local newPos = go.get_position(self.DestPortal)
+    go.set(self.tpTarget, "position", newPos)
+end
+
+function on_message(self, message_id, message, sender)
+    if message_id == Hashes.msg_trigger_response and message.enter then
+        self.tpTarget = message.other_id
+        if self.TeleportDelay ~= 0 then
+            go.set(self.tpTarget, "position", vmath.vector3(0,0,-50))     
+        end
+        timer.delay(self.TeleportDelay, false, teleport)
+        
+    elseif message_id == Hashes.msg_disable_portal then
+        msg.post(c_collision, hash "disable")
+        timer.delay(self.DisableTime, false, function() msg.post(c_collision, hash "enable") end)
+    end
+end

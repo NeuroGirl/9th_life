@@ -1,0 +1,10 @@
+go.property("MovementDirection", vmath.vector3(0,0,0))
+go.property("MovementSpeed", 50)
+
+function update(self, dt)
+    if vmath.length(self.MovementDirection) ~= 0 then
+        local pos = go.get_position()
+        pos = pos + self.MovementDirection * self.MovementSpeed * dt
+        go.set_position(pos)
+    end
+end
