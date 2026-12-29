@@ -1,4 +1,5 @@
 go.property("playernum", 1)
+URLs = require 'Modules.URLs'
 
 local player_state = require("Modules.PlayerState")
 local enemies = require("Modules.Enemies")
@@ -53,7 +54,9 @@ function on_message(self, message_id, message, sender)
 			local enemy_type = go.get(enemy_script_url, "enemy_type")
 
 			enemies.current_enemy_type = enemy_type
+			
 			msg.post("main:/controller#battleswitch.controller", "load_battle")
+			
 		elseif not message.enter then
 			self.triggered = false
 		end

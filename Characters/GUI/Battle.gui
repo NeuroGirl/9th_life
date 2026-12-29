@@ -1,2 +1,21 @@
+script: "/Characters/GUI/Battle.gui_script"
+nodes {
+  position {
+    x: 643.0
+    y: 158.0
+  }
+  scale {
+    x: 1.275073
+    y: 2.753451
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "box"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT

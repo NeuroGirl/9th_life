@@ -1,1 +1,2 @@
 go.property("enemy_type", hash("none"))
+go.property("enemy_room", hash("none"))

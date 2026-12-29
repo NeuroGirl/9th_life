@@ -1,7 +1,14 @@
 local druid = require("druid.druid")
+URLs = require 'Modules.URLs'
+
+local function setEnabled(self, enable)
+	gui.set_enabled(gui.get_node("box"), enable)
+end
 
 function init(self)
+	URLs.battleMode = msg.url()
 	self.druid = druid.new(self)
+	setEnabled(self, false)
 end
 
 function final(self)
@@ -14,6 +21,9 @@ end
 
 function on_message(self, message_id, message, sender)
 	self.druid:on_message(message_id, message, sender)
+	if message_id == hash("SetEnable") then
+		setEnabled(self, message.enable)
+	end
 end
 
 function on_input(self, action_id, action)

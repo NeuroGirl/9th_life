@@ -19,9 +19,14 @@ function on_message(self, message_id, message, sender)
 		msg.post(self.current_proxy, "load")
 
 	elseif message_id == hash("proxy_loaded") then
-		-- 3. Initialize and enable once loading finishes
+		-- 2. Initialize and enable once loading finishes
 		msg.post(sender, "init")
 		msg.post(sender, "enable")
 		msg.post(sender, "acquire_input_focus")
+
+		-- 3. Only message Battle.gui when #battleproxy finishes loading
+		if sender == msg.url("#battleproxy") then
+			msg.post("battle:/Gui#Battle", "SetEnable", { enable = true })
+		end
 	end
 end

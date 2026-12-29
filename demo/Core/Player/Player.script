@@ -92,16 +92,16 @@ end
 
 function on_input(self, action_id, action)
     print("Нажата клавиша: " .. tostring(action_id))
-    if action_id == Hashes.inp_up and action.pressed then
+    if action_id == Hashes.inp_up then
         print("Движение вверх")
         move(self, vmath.vector3(0,1,0))
-    elseif action_id == Hashes.inp_left and action.pressed then
+    elseif action_id == Hashes.inp_left then
         print("Движение влево")
         move(self, vmath.vector3(-1,0,0))
-    elseif action_id == Hashes.inp_down and action.pressed then
+    elseif action_id == Hashes.inp_down then
         print("Движение вниз")
         move(self, vmath.vector3(0,-1,0))
-    elseif action_id == Hashes.inp_right and action.pressed then
+    elseif action_id == Hashes.inp_right then
         print("Движение вправо")
         move(self, vmath.vector3(1,0,0))
     end

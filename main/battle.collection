@@ -14,8 +14,12 @@ embedded_instances {
   "\"\n"
   "}\n"
   ""
-  scale3 {
-    x: 100.0
-    y: 100.0
-  }
+}
+embedded_instances {
+  id: "Gui"
+  data: "components {\n"
+  "  id: \"Battle\"\n"
+  "  component: \"/Characters/GUI/Battle.gui\"\n"
+  "}\n"
+  ""
 }
